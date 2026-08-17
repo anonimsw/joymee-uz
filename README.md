@@ -1,11 +1,107 @@
-<div align="center">
+# Joymee.uz — Платформа недвижимости Узбекистана
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Современная полнофункциональная платформа объявлений недвижимости Узбекистана (Joymee.uz) с поддержкой поиска, фильтрации, голосового поиска (Web Speech API + Gemini AI), интерактивных карт, 360° панорамного VR-тура, ИИ-оценки стоимости объектов недвижимости и подписок на уведомления.
 
-  <h1>Built with AI Studio</h2>
+---
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## 🚀 Быстрый запуск на локальном компьютере
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+### Требования
+- **Node.js** версии `18.x` или `20.x` и выше
+- **npm** или **yarn** / **pnpm**
 
-</div>
+---
+
+### Шаг 1. Экспорт и загрузка проекта
+
+1. **Экспорт на GitHub или скачивание архива из AI Studio:**
+   - В правом верхнем углу интерфейса Google AI Studio нажмите меню **«Settings» (Настройки) / «...»**.
+   - Выберите **«Export to GitHub»** (для мгновенной синхронизации с вашим репозиторием GitHub) или **«Download ZIP»** (скачать архив проекта).
+
+2. **Клонирование репозитория (если экспортировали на GitHub):**
+   ```bash
+   git clone https://github.com/ВАШ_АККАУНТ/joymee-uz.git
+   cd joymee-uz
+   ```
+   *(Или распакуйте скачанный ZIP-архив и откройте папку проекта в терминале).*
+
+---
+
+### Шаг 2. Установка зависимостей
+
+В корневой папке проекта выполните команду:
+
+```bash
+npm install
+```
+
+---
+
+### Шаг 3. Настройка переменных окружения
+
+Создайте файл `.env` в корне проекта (скопируйте из `.env.example`):
+
+```bash
+cp .env.example .env
+```
+
+Заполните ваш API-ключ Gemini (при необходимости ИИ-функций):
+```env
+GEMINI_API_KEY=ваш_ключ_gemini_api
+```
+*(Получить бесплатный ключ можно на [Google AI Studio](https://aistudio.google.com/app/apikey)).*
+
+---
+
+### Шаг 4. Запуск в режиме разработки
+
+Запустите локальный сервер разработки:
+
+```bash
+npm run dev
+```
+
+После запуска откройте в браузере:
+👉 **[http://localhost:3000](http://localhost:3000)**
+
+---
+
+### Шаг 5. Сборка и запуск в Production-режиме
+
+Для продакшн-запуска на сервере или локальной рабочей станции:
+
+```bash
+# 1. Собрать фронтенд и бэкенд
+npm run build
+
+# 2. Запустить сервер
+npm start
+```
+
+---
+
+## 🐳 Запуск через Docker (локально или на сервере)
+
+Если вы хотите запустить сайт через Docker в изолированном контейнере:
+
+1. **Сборка Docker-образа:**
+   ```bash
+   docker build -t joymee-uz .
+   ```
+
+2. **Запуск контейнера:**
+   ```bash
+   docker run -d -p 3000:3000 -e GEMINI_API_KEY=ваш_ключ --name joymee joymee-uz
+   ```
+
+3. Сайт будет доступен по адресу **http://localhost:3000**.
+
+---
+
+## 🛠 Технологический стек
+
+- **Фронтенд:** React 19, TypeScript, Vite, Tailwind CSS v4, Lucide Icons, Motion.
+- **Бэкенд:** Express REST API, TypeScript (`tsx`), JSON Web Tokens (JWT).
+- **ИИ-модули:** Google Gemini 3.6 Flash (`@google/genai`) — парсинг голосовых команд и расчет оценки стоимости недвижимости.
+- **Карты & Визуализация:** Leaflet, OpenStreetMap, HTML5 360° Panorama Canvas.
+- **Голосовой ввод:** HTML5 Web Speech API (распознавание русской и узбекской речи).

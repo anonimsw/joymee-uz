@@ -1,0 +1,6 @@
+{
+  "name": "Joymee.uz Real Estate",
+  "description": "Полнофункциональная платформа объявлений недвижимости Узбекистана Joymee.uz — продажа, аренда и посуточная аренда квартир, домов и коммерческой недвижимости с интерактивной картой, фильтрами, Express REST API, авторизацией по OTP, чатом и админ-панелью.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
